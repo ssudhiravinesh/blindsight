@@ -1,5 +1,7 @@
 # Blind-Sight: An AI-Powered Legal Firewall for Real-Time Terms of Service Analysis
 
+> Note: this paper documents the February 2026 hackathon prototype (Python/FastAPI backend, GPT-4o-mini fallback). The current code is a TypeScript rewrite, see the README for what exists today.
+
 ---
 
 **Authors:** Team Syndicate  

@@ -1,16 +1,32 @@
 # Blind-Sight
 
-[Watch the demo](https://youtu.be/0tU5Ml9rPRo) - recorded at Makeathon 8.0, Feb 28, 2025
+[Watch the demo](https://youtu.be/0tU5Ml9rPRo) - prototype demo from Makeathon 8.0, Feb 28 2025; this repo is the TypeScript rewrite a year later
 
 **A legal firewall for your browser.** Blind-Sight is a Chrome extension that notices when you are about to sign up for a service, finds that service's Terms of Service, has an LLM grade it on a four-tier severity scale, and — for aggressive terms — puts a warning in front of the *Accept* button before you click it. It can then keep watching those terms and notify you when they change.
 
 Free to use, no accounts, no tracking.
 
+![Blind-Sight grading Robinhood Terms of Service with Grade C warning overlay and popup](docs/images/01-grading-overlay.jpg)
+
+**1. Clause grading & cautionary overlay (Grade C)** — analyzes the Terms of Service on signup, surfaces risky clauses in both the page overlay and extension popup, and suggests safer alternatives.
+
+---
+
+## More in Action
+
+![Service worker ToS update check in DevTools](docs/images/02-tos-change-monitoring.jpg)
+
+**2. Background ToS change monitoring** — the extension service worker re-checks tracked services (`testUpdateCheck()`) and fires an OS notification when terms change.
+
+![Critical tier Grade F overlay requiring I PROCEED to unlock](docs/images/03-critical-tier-lock.jpg)
+
+**3. Critical tier friction (Grade F)** — on high-risk terms, blocks the *Accept* / sign-in flow behind a mandatory `"I PROCEED"` confirmation gate.
+
 ---
 
 ## Highlights
 
-- **Point-of-consent detection** — heuristic signup/login scoring over the live DOM (incl. shadow DOM), re-evaluated on mutations.
+- **Point-of-consent detection** — heuristic signup/login scoring over the live DOM (incl. shadow DOM), scored on load and on manual rescan.
 - **Multi-strategy ToS extraction** — current page → inline text → discovered links → well-known paths, with a hardened background fetch as fallback.
 - **Severity-graded UX** — Shadow-DOM-isolated overlays; "type to unlock" friction for critical terms; safer alternatives per category.
 - **Cost-aware backend** — Supabase Edge Functions with a two-level cache (Upstash Redis hot / Postgres cold) keyed by a normalised SHA-256 of the document, so a popular ToS is analysed once.

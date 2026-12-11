@@ -1,7 +1,6 @@
 /**
- * Copyright (c) 2026 Sudhir Avinesh. All rights reserved.
- * Proprietary and Confidential.
- * Unauthorized copying of this file, via any medium is strictly prohibited.
+ * Copyright (c) 2026 Sudhir Avinesh.
+ * Licensed under the MIT License. See LICENSE in the project root for license information.
  */
 
 export * from './types';
