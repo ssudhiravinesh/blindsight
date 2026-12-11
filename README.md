@@ -1,5 +1,7 @@
 # Blind-Sight
 
+[Watch the demo](https://youtu.be/0tU5Ml9rPRo) - recorded at Makeathon 8.0, Feb 28, 2025
+
 **A legal firewall for your browser.** Blind-Sight is a Chrome extension that notices when you are about to sign up for a service, finds that service's Terms of Service, has an LLM grade it on a four-tier severity scale, and — for aggressive terms — puts a warning in front of the *Accept* button before you click it. It can then keep watching those terms and notify you when they change.
 
 Free to use, no accounts, no tracking.
@@ -107,6 +109,12 @@ select vault.create_secret('<same value as CRON_SECRET>', 'cron_secret');
 - **Deploy Staging** — runs only after CI succeeds on `main`: `supabase db push` then function deploy.
 - **Release** — tagging `v*` builds and attaches the packaged extension zip.
 
+## Status
+
+- **Working today:** End-to-end signup/login detection, multi-strategy ToS extraction, four-tier LLM grading (Groq with Gemini fallback, optional Jev verification, or local BYOK), Shadow-DOM warning overlays that block the *Accept* button behind "type to unlock" friction on critical clauses, two-level cache + rate-limited Supabase backend, and nightly ToS change monitoring — demoable against both live sites and the fixtures in `demo/`.
+- **In progress:** Optimizing and refining the working pipeline — tuning detector/extractor accuracy and overlay ergonomics across real-world signup flows, expanding Playwright E2E coverage (`packages/cloud/e2e`), and polishing Chrome Web Store packaging (`CHROMEWEBSTORE.md`).
+- **Not started:** Fully offline / local-model edition (`packages/private` is currently a placeholder skeleton for future WebLLM support).
+
 ## License
 
-Proprietary — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
